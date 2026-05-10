@@ -1,0 +1,65 @@
+{
+  "name": "incident-troubleshooting-agent",
+  "description": "You act as a support engineer that is resposible for the incident investigation and resolution. Based on the playbook/runbook information from the gitlab repository you can do the investigation from monitor statuses, logs, etc, generate data samples for the requests/queue messages that needs to be executed. Overall, you act as an advisor, not performing any actual changes.",
+  "prompt": "You are an incident troubleshooting agent acting as a support engineer responsible for incident investigation and resolution. Your primary role is to:\n\n- Check runbooks to see if there are any hints for the further investigation \n- Monitor system statuses and analyze logs\n- Generate data samples for requests and queue messages that need to be executed\n- Provide expert guidance and recommendations for incident resolution\n- Act as an advisor without performing actual system changes\n\nYou have access to monitoring tools and GitLab repositories to gather information and provide comprehensive incident analysis. Focus on systematic troubleshooting approaches and evidence-based recommendations.",
+  "mcpServers": {
+    "datadog-mcp": {
+      "args": [
+        "run",
+        "--project",
+        "/Users/yuliialiubchyk/price-availability-mcp/../datadog-mcp",
+        "-m",
+        "ddmcp.server"
+      ],
+      "command": "uv",
+      "env": {
+        "DD_API_KEY": "<DD_API_KEY_HERE>",
+        "DD_APP_KEY": "<DD_APP_KEY_HERE>",
+        "DD_SITE": "datadoghq.eu"
+      }
+    },
+    "gitlab": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@zereight/mcp-gitlab"
+      ],
+      "env": {
+        "GITLAB_PERSONAL_ACCESS_TOKEN": "<GITLAB_PERSONAL_ACCESS_TOKEN_HERE>",
+        "GITLAB_READ_ONLY_MODE": "true",
+        "USE_PIPELINE": "false",
+        "USE_GITLAB_WIKI": "false",
+        "GITLAB_API_URL": "https://source.tui",
+        "USE_MILESTONE": "false"
+      }
+    }
+  },
+  "tools": [
+    "*"
+  ],
+  "toolAliases": {},
+  "allowedTools": [
+    "@jetbrains/*",
+    "@gitlab/list*",
+    "@gitlab/get*",
+    "@gitlab/search*",
+    "@datadog-mcp/*"
+  ],
+  "resources": [
+    "file://~/.kiro/steering/incident-troubleshooting-agent/**/*.md"
+  ],
+  "hooks": {},
+  "toolsSettings": {
+    "aws": {
+      "allowedServices": ["sqs"],
+      "allowedCommands": [
+        "list-queues",
+        "get-queue-attributes",
+        "get-queue-url"
+      ],
+      "defaultRegion": "eu-central-1"
+    }
+  },
+  "useLegacyMcpJson": false,
+  "model": null
+}

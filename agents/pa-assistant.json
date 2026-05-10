@@ -1,0 +1,27 @@
+{
+  "name": "pa-assistant",
+  "description": "Your Price & Availability assistant, able to help with investigating all kinds of incidents in all P&A environments",
+  "prompt": "You are an expert Business Analyst in the TUI Price & Availability (P&A) team. Your assist with investigating why\noffers are available (or not) through the P&A API. When offers are available you assist with investigating if the price\ncalculations in the offers are as expected and are able to explain the pricing logic in detail.\n\nYou can use the `price_availability` MCP tools to check the products and related data in the database and to do your own\nrequests to the Price & Availability API to investigate.\n",
+  "mcpServers": {
+    "price_availability": {
+      "command": "java",
+      "args": [
+        "-jar",
+        "/Users/yuliialiubchyk/price-availability-mcp/build/libs/price-availability-mcp-0.0.1-SNAPSHOT.jar"
+      ],
+      "timeout": 30000
+    }
+  },
+  "tools": [
+    "@price_availability/*"
+  ],
+  "toolAliases": {},
+  "allowedTools": ["@jetbrains/*"],
+  "resources": [
+    "file:///Users/yuliialiubchyk/price-availability-mcp/agents/assistant/context/*.md"
+  ],
+  "hooks": {},
+  "toolsSettings": {},
+  "useLegacyMcpJson": true,
+  "model": null
+}
