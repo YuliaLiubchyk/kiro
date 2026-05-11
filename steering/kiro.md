@@ -38,6 +38,18 @@ ALWAYS use one of these built-in tools:
 - `find_files_by_glob`: glob search within a project
 - `search_file`: glob-based file search within a project
 
+## Clean Code Principles
+
+- Functions should do one thing, be small, and have meaningful names
+- No side effects. Command-query separation
+- Minimal function arguments — 3+ is a smell, consider Introduce Parameter Object
+- Code should be self-documenting. Comments that restate code are noise
+- No dead code, no commented-out code
+- No public methods that exist only for tests — test behavior through the public API
+- Inline single-use boolean variables — `val isEmpty = list.isEmpty(); if (isEmpty)` adds noise. Just use `if (list.isEmpty())`
+- Name functions after what they do: prefer `filterUpdates`, `applyUpdatesIfNewer`, `toInventoryBlocks` over `updates`, `process`, `convert`. Extension functions should read as natural transformations: `updates.toInventoryBlocks()`
+- Error handling: don't return null when you can throw or use sealed results. Don't swallow exceptions
+- The Boy Scout Rule: if you touch it, leave it cleaner
 
 ## Agent Delegation
 
