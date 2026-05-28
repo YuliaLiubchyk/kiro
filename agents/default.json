@@ -9,5 +9,6 @@
   ],
   "toolsSettings": {
     "@jetbrains/*": {}
-  }
+  },
+  "resources": ["file://~/.kiro/steering/kiro.md"]
 }

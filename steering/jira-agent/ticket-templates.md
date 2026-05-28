@@ -1,56 +1,75 @@
 # Ticket Writing Guidelines
 
-## User Story Format
-```
-As a [user type],
-I want [goal/action],
-So that [benefit/value].
+## General Rules
+- Three ticket types: **Story**, **Bug**, **Spike**
+- If the ticket type is not clearly stated in the conversation, ASK the user which type to create
+- Default project: OT (onePlatform TRIPS)
+- Default team label: p&a_io_team
+- Technical Service Area: TUI Price and Availability (customfield_12288: 31855)
+
+## User Story Template
+
+**Actor rules:**
+- Use the consuming system as actor (e.g., "Sales NGS", "Sales NGS AO", "P&A")
+- Do NOT use "user" — P&A doesn't know about end user behavior
+- Use "P&A" for internal improvements and tech tasks
+
+**Description format:**
+```markdown
+## User Story
+
+**As a** [consuming system or team]
+**I want to** [goal/action]
+**So that** [business impact - cost savings, faster delivery, better accuracy, etc.]
 ```
 
-**User type rules:**
-- Use "TUI Business" for most tickets (features, improvements, business requirements)
-- Use "P&A dev" only for technical/devops tasks (access requests, tech debt, infrastructure)
+**Formatting rule:** "As a", "I want to", and "So that" must always be bold in the draft and in ADF output.
 
-**"So that" rules:**
-- Must describe clear business impact (cost savings, faster delivery, better accuracy, etc.)
-- Avoid technical outcomes - focus on why it matters to the business
+## Preconditions
+[What must be true before this can be implemented]
 
-## Acceptance Criteria Format
-Use clear, checkable statements at a high level - avoid implementation details:
-```
+## Acceptance criteria
+[Clear, checkable statements - focus on WHAT, not HOW]
 - [Specific outcome or behavior]
 - [Data constraint or filter]
 - [What should no longer be needed]
+
+## Technical Analysis
+[Repository, affected components, API/DB changes, implementation notes]
+
+## Out of scope (optional)
+[What is explicitly NOT part of this ticket]
+
+## Background
+[Context, links to related tickets, discussions]
 ```
 
-**Rules:**
+**Acceptance criteria rules:**
 - Focus on WHAT, not HOW
 - No method names, class names, or code references
 - No database table/column names
-- No specific implementation steps (those go in Technical Details)
 - Keep it understandable by non-developers
 
-Include:
-- Specific data filters and constraints
-- What changes in the output
-- What can be removed/simplified
+**Required Jira fields:**
+- Project: OT
+- Issue Type: Story
+- Epic Link: ask user
+- Team: p&a_io_team
+- Priority: ask user if not obvious
+- Technical Service Area: TUI Price and Availability
+- Programme Increment: ask user or keep empty
 
-## Technical Details Section
-Include when relevant:
-- Repository (e.g., engines-lambdas, engines-apps)
-- Affected components/services
-- API changes (endpoints, request/response)
-- Database changes (table/column names, migrations)
-- Implementation steps and method changes
-- Dependencies on other tickets
-- Non-functional requirements (performance, security)
+## Bug Template
 
-## Bug Report Format
-```
+**Description format:**
+```markdown
 ## Business Impact
-[How this affects users/business]
+[How this affects users/business/downstream systems]
 
-## Steps to Reproduce
+## Affected Environments
+[List all environments where the issue is reproduced]
+
+## Steps to reproduce
 1. [Step 1]
 2. [Step 2]
 
@@ -60,25 +79,53 @@ Include when relevant:
 ## Actual Result
 [What actually happens]
 
-## Root Cause
+## Root cause
 [Technical explanation if known]
+
+## Reproducible
+YES / NO
+
+## Extra info (optional)
+[Additional context, logs, traces]
 ```
 
-## Example Ticket
+**Required Jira fields:**
+- Project: OT
+- Issue Type: Bug
+- Summary: effect of the issue
+- Priority: ask user
+- Team: p&a_io_team
+- Epic Link: ask user
+- OT Environment: where the bug was discovered
+- Technical Service Area: TUI Price and Availability
+- Holiday Products: often AO (Stay) and/or Package
 
-**Summary:** Reduce weekly and daily offer generation time
+## Spike Template
 
-**User Story:**
-As a TUI Business,
-I want to reduce the time required to generate weekly and daily offers,
-So that we could deliver up-to-date pricing data to downstream systems faster and reduce Athena compute costs.
+**Description format:**
+```markdown
+## User Story
 
-**Acceptance Criteria:**
-- Export produces only the cheapest offers per accommodation per (brand, product_id, accommodation_code, pax, product_component_id, holiday_start_date, number_of_nights, board_code)
-- Cheapest is picked only considering rateTypes STANDARD & FULL_FLEX (NON_REFUNDABLE is excluded)
-- B2C channel only
-- Athena query no longer needs to select cheapest offers
+**As a** [consuming system or team]
+**I want to** [what needs to be investigated or answered]
+**So that** [why this matters]
 
-**Technical Details:**
-- Affected repositories: panda, engines-lambdas
-- Affected components: dynamic panda offers export, Athena queries
+## Acceptance criteria
+[What defines "done" for this investigation]
+- [Specific deliverable or decision]
+- [Proposed approach if known]
+
+## Technical Analysis
+[Context: why this spike is needed, what triggered it, related tickets/monitors]
+
+## Out of scope (optional)
+[What is explicitly NOT part of this spike]
+```
+
+**Required Jira fields:**
+- Project: OT
+- Issue Type: Spike
+- Epic Link: ask user
+- Team: p&a_io_team
+- Priority: ask user if not obvious
+- Technical Service Area: TUI Price and Availability

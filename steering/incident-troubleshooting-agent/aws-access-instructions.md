@@ -31,7 +31,3 @@
 - Never proceed with AWS operations without proper authentication
 - Always verify environment before executing commands
 - Maintain security by using appropriate profiles for each environment
-
-
-## Restrictions:
-- Never execute any operation with any AWS services other than SQS
